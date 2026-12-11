@@ -10,6 +10,8 @@ import { contentController } from 'src/controllers/content.controller';
 import { ConfigModule } from '@nestjs/config';
 import { CollectionController } from './controllers/collection.controller';
 import { CollectionService } from './services/collection.service';
+import { StoryController } from './controllers/story.controller';
+import { StoryService } from './services/story.service';
 import { HttpModule } from '@nestjs/axios';
 import { AuthModule } from './auth/auth.module';
 
@@ -41,7 +43,7 @@ import { AuthModule } from './auth/auth.module';
     ]),
     AuthModule
   ],
-  controllers: [AppController, contentController, CollectionController],
-  providers: [AppService, contentService, CollectionService],
+  controllers: [AppController, contentController, CollectionController, StoryController],
+  providers: [AppService, contentService, CollectionService, StoryService],
 })
 export class AppModule {}

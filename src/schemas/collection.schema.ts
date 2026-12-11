@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { Document, now } from 'mongoose';
 import { v4 as uuidv4 } from 'uuid';
-import { IsArray, IsObject, IsOptional, IsString } from 'class-validator';
+import { IsArray, IsNumber, IsObject, IsOptional, IsString } from 'class-validator';
 
 @Schema({ collection: 'collection' })
 export class collection {
@@ -25,6 +25,18 @@ export class collection {
   @IsOptional()
   @IsString()
   author: string;
+
+  /** Login stories: who translated the story into this language. */
+  @Prop({ type: String, required: false })
+  @IsOptional()
+  @IsString()
+  translator?: string;
+
+  /** Login stories: the content sheet's Story No. */
+  @Prop({ type: Number, required: false })
+  @IsOptional()
+  @IsNumber()
+  storyNo?: number;
 
   @Prop({ type: String, required: false })
   @IsOptional()

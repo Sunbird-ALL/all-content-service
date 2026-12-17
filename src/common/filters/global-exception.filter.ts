@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { FastifyReply, FastifyRequest } from 'fastify';
 import { randomUUID } from 'crypto';
+import { STATUS_CODES } from 'node:http';
 
 @Catch()
 export class GlobalExceptionFilter implements ExceptionFilter {
@@ -39,6 +40,9 @@ export class GlobalExceptionFilter implements ExceptionFilter {
       const exceptionResponse = exception.getResponse();
       if (typeof exceptionResponse === 'string') {
         message = exceptionResponse;
+        // e.g. Fastify body errors (invalid JSON, too large), which Nest 11 passes as HttpException(message, status)
+        error = STATUS_CODES[statusCode] || error;
+        errorType = error.replace(/\s+/g, '');
       } else if (typeof exceptionResponse === 'object' && exceptionResponse !== null) {
         const res = exceptionResponse as any;
         message = Array.isArray(res.message) ? res.message.join(', ') : res.message || message;

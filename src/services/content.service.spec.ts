@@ -140,7 +140,7 @@ describe('contentService', () => {
             save: jest.fn(),
             findById: jest.fn(),
             findByIdAndUpdate: jest.fn(),
-            findByIdAndRemove: jest.fn(),
+            findByIdAndDelete: jest.fn(),
             aggregate: jest.fn().mockImplementation(() => ({
               exec: jest.fn().mockResolvedValue([]),
             })),
@@ -1339,7 +1339,9 @@ describe('contentService', () => {
 
       const result = await service.update('test-id', updatedContent as any);
 
-      expect(mockFindByIdAndUpdate).toHaveBeenCalledWith('test-id', updatedContent, { new: true });
+      expect(mockFindByIdAndUpdate).toHaveBeenCalledWith('test-id', updatedContent, {
+        returnDocument: 'after',
+      });
       expect(result).toEqual(updatedContent);
     });
 
@@ -1354,19 +1356,19 @@ describe('contentService', () => {
 
   describe('delete', () => {
     it('should delete content successfully', async () => {
-      const mockFindByIdAndRemove = jest.fn().mockResolvedValue({ deleted: true });
-      service['content'].findByIdAndRemove = mockFindByIdAndRemove;
+      const mockFindByIdAndDelete = jest.fn().mockResolvedValue({ deleted: true });
+      service['content'].findByIdAndDelete = mockFindByIdAndDelete;
 
       const result = await service.delete('test-id');
 
-      expect(mockFindByIdAndRemove).toHaveBeenCalledWith('test-id');
+      expect(mockFindByIdAndDelete).toHaveBeenCalledWith('test-id');
       expect(result).toEqual({ deleted: true });
     });
 
     it('should handle delete errors', async () => {
       const deleteError = new Error('Delete failed');
-      const mockFindByIdAndRemove = jest.fn().mockRejectedValue(deleteError);
-      service['content'].findByIdAndRemove = mockFindByIdAndRemove;
+      const mockFindByIdAndDelete = jest.fn().mockRejectedValue(deleteError);
+      service['content'].findByIdAndDelete = mockFindByIdAndDelete;
 
       await expect(service.delete('test-id')).rejects.toThrow('Delete failed');
     });

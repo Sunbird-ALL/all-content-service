@@ -39,6 +39,11 @@ import {
   ResourceNotFoundException,
   ValidationException,
 } from 'src/common/exceptions/api.exceptions';
+import {
+  CONTENT_UPDATABLE_FIELDS,
+  pickUpdatableFields,
+} from 'src/common/updateFields';
+import type { content as ContentDoc } from 'src/schemas/content.schema';
 
 @ApiTags('content')
 @ApiBearerAuth('access-token')
@@ -1611,7 +1616,12 @@ export class contentController {
       );
 
       content.contentSourceData = updatedcontentSourceData;
-      const updatedContent = await this.contentService.update(id, content);
+      // Only known content fields reach findByIdAndUpdate (no $-operators, dotted paths or system fields)
+      const contentUpdate = pickUpdatableFields(content, CONTENT_UPDATABLE_FIELDS);
+      const updatedContent = await this.contentService.update(
+        id,
+        contentUpdate as unknown as ContentDoc,
+      );
       if (!updatedContent) {
         throw new ResourceNotFoundException('data is not available for this _id');
       }

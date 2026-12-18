@@ -1,0 +1,3 @@
+# Verified false positive: placeholder CircleCI badge token (token=abc123def456) copied from the
+# NestJS starter README in the first commit. Not a credential; removed from README.md.
+68a3d5245cec09324dd8d2a93685a827544afcc5:README.md:generic-api-key:5

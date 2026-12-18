@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+.git
+.github
+.cursor
+.vscode
+.env
+.env.*
+*.log
+*.md
+docker-compose.yml
+Dockerfile
+.dockerignore
+test
+Language content

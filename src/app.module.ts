@@ -27,8 +27,6 @@ import { AuthModule } from './auth/auth.module';
     MongooseModule.forRootAsync({
       useFactory: async () => ({
         uri: process.env.MONGODB_URL,
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
         connectionFactory: (connection) => {
           connection.set('poolSize', process.env.POOL_SIZE);
           return connection;

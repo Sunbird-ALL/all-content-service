@@ -41,7 +41,7 @@ describe('CollectionService', () => {
               exec: jest.fn().mockResolvedValue(null),
             }),
             findByIdAndUpdate: jest.fn(),
-            findByIdAndRemove: jest.fn(),
+            findByIdAndDelete: jest.fn(),
             aggregate: jest.fn().mockImplementation(() => ({
               exec: jest.fn().mockResolvedValue([]),
             })),
@@ -150,7 +150,7 @@ describe('CollectionService', () => {
   describe('delete', () => {
     it('should delete a collection (success)', async () => {
       jest
-        .spyOn(model, 'findByIdAndRemove')
+        .spyOn(model, 'findByIdAndDelete')
         .mockResolvedValueOnce({ deleted: true });
       const result = await service.delete('123');
       expect(result).toEqual({ deleted: true });
@@ -158,7 +158,7 @@ describe('CollectionService', () => {
 
     it('should fail to delete collection (failure)', async () => {
       jest
-        .spyOn(model, 'findByIdAndRemove')
+        .spyOn(model, 'findByIdAndDelete')
         .mockRejectedValueOnce(new Error('Delete error'));
       await expect(service.delete('123')).rejects.toThrow('Delete error');
     });

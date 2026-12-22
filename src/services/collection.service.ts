@@ -29,12 +29,12 @@ export class CollectionService {
 
   async update(id, collection: collection): Promise<collection> {
     return await this.collectionModel.findByIdAndUpdate(id, collection, {
-      new: true,
+      returnDocument: 'after',
     });
   }
 
   async delete(id): Promise<any> {
-    return await this.collectionModel.findByIdAndRemove(id);
+    return await this.collectionModel.findByIdAndDelete(id);
   }
 
   async getAssessment(tags, language) {

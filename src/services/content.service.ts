@@ -38,11 +38,13 @@ export class contentService {
   }
 
   async update(id, content: content): Promise<content> {
-    return await this.content.findByIdAndUpdate(id, content, { new: true });
+    return await this.content.findByIdAndUpdate(id, content, {
+      returnDocument: 'after',
+    });
   }
 
   async delete(id): Promise<any> {
-    return await this.content.findByIdAndRemove(id);
+    return await this.content.findByIdAndDelete(id);
   }
 
   async pagination(skip, limit, type, collectionId) {

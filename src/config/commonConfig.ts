@@ -328,6 +328,19 @@ var common_config = {
     'M8_TA_READ',
     'M9_TA_READ',
     'M9_TA_TBImage',
+    'M4_AS_MECH',
+    'M5_AS_MECH',
+    'M6_AS_MECH',
+    'M7_AS_MECH',
+    'M8_AS_MECH',
+    'M9_AS_MECH',
+    'M4_AS_READ',
+    'M5_AS_READ',
+    'M6_AS_READ',
+    'M7_AS_READ',
+    'M8_AS_READ',
+    'M9_AS_READ',
+    'M9_AS_TBImage',
   ]
 };
 
